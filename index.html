@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yoozer — Username Finder</title>
+  <meta name="description" content="Find your perfect username with Yoozer.">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b0d14;
+      color: #fff;
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 8%;
+      border-bottom: 1px solid #242735;
+    }
+    .logo { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+    .logo span { color: #8b6cff; }
+    .tag { color: #aaa; font-size: 13px; }
+    main {
+      max-width: 850px;
+      margin: 110px auto;
+      padding: 20px;
+      text-align: center;
+    }
+    .label {
+      display: inline-block;
+      padding: 9px 16px;
+      border: 1px solid #39304f;
+      border-radius: 30px;
+      color: #b9a5ff;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+    h1 { font-size: clamp(38px, 7vw, 65px); line-height: 1.1; }
+    h1 span {
+      background: linear-gradient(90deg, #a58bff, #6d9cff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .subtitle {
+      color: #999eaf;
+      margin: 22px auto 35px;
+      max-width: 550px;
+      line-height: 1.7;
+    }
+    .search {
+      display: flex;
+      gap: 10px;
+      max-width: 600px;
+      margin: auto;
+      background: #171a26;
+      border: 1px solid #303449;
+      padding: 9px;
+      border-radius: 15px;
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 14px;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: white;
+      font-size: 16px;
+    }
+    button {
+      padding: 14px 24px;
+      border: none;
+      border-radius: 10px;
+      background: #8668ff;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #7353ed; }
+    #result {
+      margin: 25px auto;
+      color: #c8c3da;
+      line-height: 1.8;
+    }
+    footer {
+      text-align: center;
+      color: #666b7d;
+      padding: 35px;
+      border-top: 1px solid #242735;
+      font-size: 13px;
+    }
+    @media(max-width: 480px) {
+      header { padding: 20px; }
+      main { margin: 75px auto; }
+      .search { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">yoozer<span>.</span></div>
+    <div class="tag">USERNAME FINDER</div>
+  </header>
+
+  <main>
+    <div class="label">✦ YOUR IDENTITY STARTS HERE</div>
+    <h1>Find your next<br><span>username.</span></h1>
+    <p class="subtitle">
+      Discover creative usernames for your favorite platforms.
+      Your next identity starts with one search.
+    </p>
+
+    <div class="search">
+      <input id="keyword" type="text" placeholder="Enter a name or keyword...">
+      <button onclick="generate()">Generate</button>
+    </div>
+
+    <div id="result"></div>
+  </main>
+
+  <footer>© 2026 Yoozer. Made for your identity.</footer>
+
+  <script>
+    function generate() {
+      const word = document.getElementById("keyword").value.trim();
+      const result = document.getElementById("result");
+
+      if (!word) {
+        result.textContent = "Please enter a name first.";
+        return;
+      }
+
+      const suffixes = ["x", "ly", "io", "hub", "zone", "v", "ify", "hq"];
+      const names = suffixes.map(s => word.toLowerCase() + s);
+      result.innerHTML = "<strong>Your username ideas:</strong><br>" +
+        names.map(n => `<span>${n}</span>`).join(" &nbsp; • &nbsp; ");
+    }
+  </script>
+</body>
+</html>
